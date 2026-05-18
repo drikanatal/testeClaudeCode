@@ -1,0 +1,22 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "$env:PATH += ';C:\\Users\\drika\\AppData\\Local\\gh-cli\\bin;C:\\Program Files\\Git\\cmd'; Set-Location 'C:\\Users\\drika\\ProjetosGit\\testeClaudeCode'; $status = git status --porcelain 2>$null; if ($status) { git add -A; $msg = \"Auto-update $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')\"; git commit -m $msg; git push origin main 2>$null }",
+            "statusMessage": "Sincronizando com GitHub..."
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(git *)",
+      "Bash(C:\\Users\\drika\\AppData\\Local\\gh-cli\\bin\\gh.exe *)"
+    ]
+  }
+}
